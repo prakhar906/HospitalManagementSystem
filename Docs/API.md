@@ -1,90 +1,106 @@
 # API Reference
 
-## Base URL
+> This document tracks the planned REST APIs for the Hospital Management System.
+
+---
+
+# Current Status
+
+⏳ API layer has not been implemented yet.
+
+Current focus is **Domain Modeling**.
+
+---
+
+# Planned Base URL
 
 ```
 https://localhost:5001/api
 ```
 
-Swagger UI: `https://localhost:5001/swagger`
+Swagger (Planned):
+
+```
+https://localhost:5001/swagger
+```
 
 ---
 
-## Authentication
-
-All protected endpoints require a Bearer token in the `Authorization` header:
-
-```
-Authorization: Bearer <token>
-```
-
-### Auth Endpoints
-
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| POST | `/auth/login` | Obtain JWT token | No |
-| POST | `/auth/refresh` | Refresh JWT token | No |
-
----
+# Planned Modules
 
 ## Patients
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| GET | `/patients` | List all patients | Yes |
-| GET | `/patients/{id}` | Get patient by ID | Yes |
-| POST | `/patients` | Create a patient | Yes |
-| PUT | `/patients/{id}` | Update a patient | Yes |
-| DELETE | `/patients/{id}` | Delete a patient | Yes (Admin) |
+- Create Patient
+- Get Patient
+- Get All Patients
+- Update Patient
+- Delete Patient
 
 ---
 
 ## Doctors
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| GET | `/doctors` | List all doctors | Yes |
-| GET | `/doctors/{id}` | Get doctor by ID | Yes |
-| POST | `/doctors` | Create a doctor | Yes (Admin) |
-| PUT | `/doctors/{id}` | Update a doctor | Yes (Admin) |
-| DELETE | `/doctors/{id}` | Delete a doctor | Yes (Admin) |
+- Create Doctor
+- Get Doctor
+- Get All Doctors
+- Update Doctor
+- Delete Doctor
+
+---
+
+## Departments
+
+- Create Department
+- Get Department
+- Get All Departments
+- Update Department
+- Delete Department
 
 ---
 
 ## Appointments
 
-| Method | Endpoint | Description | Auth Required |
-|--------|----------|-------------|---------------|
-| GET | `/appointments` | List appointments | Yes |
-| GET | `/appointments/{id}` | Get appointment by ID | Yes |
-| POST | `/appointments` | Book an appointment | Yes |
-| PUT | `/appointments/{id}` | Update appointment | Yes |
-| DELETE | `/appointments/{id}` | Cancel appointment | Yes |
+- Book Appointment
+- Get Appointment
+- Get All Appointments
+- Update Appointment
+- Cancel Appointment
 
 ---
 
-## Response Format
+## Authentication (Future)
 
-All responses follow a consistent envelope:
+- User Login
+- JWT Authentication
+- Role-Based Authorization
 
-```json
-{
-  "success": true,
-  "data": { },
-  "message": "string",
-  "errors": []
-}
-```
+---
 
-## HTTP Status Codes
+# Planned Standards
 
-| Code | Meaning |
-|------|---------|
-| 200 | OK |
-| 201 | Created |
-| 204 | No Content |
-| 400 | Bad Request |
-| 401 | Unauthorized |
-| 403 | Forbidden |
-| 404 | Not Found |
-| 500 | Internal Server Error |
+- RESTful APIs
+- ASP.NET Core Web API
+- JSON Request/Response
+- Swagger Documentation
+- JWT Authentication
+- Global Exception Handling
+- Standard API Response Wrapper
+
+---
+
+# Current Progress
+
+| Module | Status |
+|--------|--------|
+| Domain Model | 🟡 In Progress |
+| API Layer | ⏳ Not Started |
+| Swagger | ⏳ Not Started |
+| Authentication | ⏳ Not Started |
+
+---
+
+# Next Step
+
+- Create Hospital.API project
+- Configure Swagger
+- Implement first Patient API

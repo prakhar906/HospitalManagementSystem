@@ -1,6 +1,6 @@
 # Project Status
 
-> This document tracks the current progress of the Hospital Management System project. It serves as the primary reference point for resuming development at any time.
+> Tracks the current progress of the Hospital Management System.
 
 ---
 
@@ -8,170 +8,72 @@
 
 | Property | Value |
 |----------|-------|
-| Project Name | Hospital Management System |
-| Version | v0.1.0 |
+| Project | Hospital Management System |
+| Version | v0.2.0 |
 | Status | 🟡 In Progress |
-| Current Phase | Project Foundation |
-| Repository | GitHub |
+| Current Phase | Domain Modeling |
 | Architecture | Clean Architecture |
 | Backend | ASP.NET Core Web API |
 | Database | SQL Server (Planned) |
 
 ---
 
-# Overall Progress
+# Progress
 
-| Phase | Status |
-|--------|--------|
+| Task | Status |
+|------|--------|
 | Planning | ✅ Completed |
 | Documentation | 🟡 In Progress |
-| Environment Setup | ⏳ Not Started |
-| Foundation | ⏳ Not Started |
-| Database | ⏳ Not Started |
-| Authentication | ⏳ Not Started |
-| Patient Module | ⏳ Not Started |
-| Doctor Module | ⏳ Not Started |
-| Appointment Module | ⏳ Not Started |
-| Dashboard | ⏳ Not Started |
+| Environment Setup | ✅ Completed |
+| Solution Setup | ✅ Completed |
+| Domain Modeling | 🟡 In Progress |
+| Infrastructure | ⏳ Not Started |
+| API Development | ⏳ Not Started |
 | Testing | ⏳ Not Started |
-| Deployment | ⏳ Not Started |
 
 ---
 
-# Completed Tasks
+# Completed
 
-✔ Created Solution
+## Solution Setup
+- ✅ Created solution
+- ✅ Added Hospital.Domain
+- ✅ Added Hospital.Application
+- ✅ Configured project references
+- ✅ Successful build
 
-## Planning
-
-- ✅ Project idea finalized
-- ✅ Scope defined
-- ✅ Feature list finalized
-- ✅ Technology stack selected
-- ✅ Folder structure finalized
-- ✅ Development roadmap prepared
-- ✅ Master design document created
+## Domain
+- ✅ BaseEntity
+- ✅ Patient entity
+- ✅ Department entity
+- ✅ Doctor entity
+- ✅ Department → Doctor relationship
 
 ---
 
 # Current Task
 
-Documentation Setup
-
-Currently working on creating all project documentation before starting implementation.
-
----
-
-# Next Immediate Task
-
-Create Clean Architecture Projects
+- Implement Appointment entity
+- Continue domain modeling
 
 ---
 
-# Upcoming Tasks
+# Next Tasks
 
-1. Create Solution
-2. Create Clean Architecture Projects
-3. Configure Project References
-4. Verify First Successful Build
-5. Configure Swagger
-6. Push Initial Solution to GitHub
-
----
-
-# Current Folder Structure
-
-```
-HospitalManagementSystem/
-
-├── docs/
-├── src/
-├── tests/
-├── README.md
-└── .gitignore
-```
+- Appointment entity
+- Enums
+- Value Objects
+- Constructors & Validation
+- Repository Interfaces
 
 ---
 
-# Current Milestone
+# Resume From
 
-## Milestone 1 — Project Foundation
-
-### Objectives
-
-- Complete documentation
-- Create solution
-- Create projects
-- Configure architecture
-- First successful build
+**Implement Appointment entity.**
 
 ---
 
-# Decisions Taken
+# Last Updated
 
-## Architecture
-
-- Clean Architecture
-
-## Backend Framework
-
-- ASP.NET Core Web API
-
-## Database
-
-- SQL Server
-
-## ORM
-
-- Entity Framework Core
-
-## Authentication
-
-- JWT
-
-## Logging
-
-- Serilog
-
-## Validation
-
-- FluentValidation
-
----
-
-# Known Issues
-
-None
-
----
-
-# Risks
-
-None identified at this stage.
-
----
-
-# Last Completed Activity
-
-Created initial project documentation.
-
----
-
-# Resume Point
-
-If development stops for any reason, resume from:
-
-**Create the .NET Solution and Clean Architecture project structure.**
-
----
-
-# Notes
-
-- Documentation-first development approach.
-- Every feature will be documented before implementation.
-- Every milestone will update this file.
-- This document should always reflect the latest project status.
-
----
-
-**Last Updated:** Initial Project Setup (v0.1.0)
+**v0.2.0 – Domain Modeling**

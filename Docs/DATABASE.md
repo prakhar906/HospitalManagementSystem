@@ -2,91 +2,93 @@
 
 ## Overview
 
-- **DBMS:** SQL Server 2019+
+- **Database:** SQL Server (Planned)
 - **ORM:** Entity Framework Core (Code-First)
-- **Migrations:** Managed via `dotnet ef`
+- **Primary Key:** Guid
+- **Time Standard:** UTC
 
 ---
 
-## Core Tables
+# Current Domain Model
 
-### Patients
+## Entities
 
-| Column | Type | Constraints |
-|--------|------|-------------|
-| Id | UNIQUEIDENTIFIER | PK, default NEWID() |
-| FirstName | NVARCHAR(100) | NOT NULL |
-| LastName | NVARCHAR(100) | NOT NULL |
-| DateOfBirth | DATE | NOT NULL |
-| Gender | NVARCHAR(10) | NOT NULL |
-| Phone | NVARCHAR(20) | |
-| Email | NVARCHAR(200) | |
-| Address | NVARCHAR(500) | |
-| CreatedAt | DATETIME2 | NOT NULL |
-| UpdatedAt | DATETIME2 | |
+- Patient
+- Doctor
+- Department
 
-### Doctors
+## Upcoming Entities
 
-| Column | Type | Constraints |
-|--------|------|-------------|
-| Id | UNIQUEIDENTIFIER | PK |
-| FirstName | NVARCHAR(100) | NOT NULL |
-| LastName | NVARCHAR(100) | NOT NULL |
-| Specialization | NVARCHAR(100) | NOT NULL |
-| Phone | NVARCHAR(20) | |
-| Email | NVARCHAR(200) | |
-| CreatedAt | DATETIME2 | NOT NULL |
-
-### Appointments
-
-| Column | Type | Constraints |
-|--------|------|-------------|
-| Id | UNIQUEIDENTIFIER | PK |
-| PatientId | UNIQUEIDENTIFIER | FK → Patients |
-| DoctorId | UNIQUEIDENTIFIER | FK → Doctors |
-| AppointmentDate | DATETIME2 | NOT NULL |
-| Status | NVARCHAR(50) | NOT NULL |
-| Notes | NVARCHAR(1000) | |
-| CreatedAt | DATETIME2 | NOT NULL |
-
-### Users (Auth)
-
-| Column | Type | Constraints |
-|--------|------|-------------|
-| Id | UNIQUEIDENTIFIER | PK |
-| Username | NVARCHAR(100) | NOT NULL, UNIQUE |
-| PasswordHash | NVARCHAR(500) | NOT NULL |
-| Role | NVARCHAR(50) | NOT NULL |
-| CreatedAt | DATETIME2 | NOT NULL |
+- Appointment
+- User
 
 ---
 
-## Relationships
+# Relationships
 
-- A **Patient** can have many **Appointments**
-- A **Doctor** can have many **Appointments**
-- An **Appointment** belongs to one **Patient** and one **Doctor**
+Current:
 
----
-
-## Naming Conventions
-
-- Tables: PascalCase, plural (e.g., `Patients`, `Appointments`)
-- Columns: PascalCase
-- Foreign keys: `<EntityName>Id`
-- Indexes: `IX_<Table>_<Column>`
-
----
-
-## Migrations
-
-```bash
-# Add a new migration
-dotnet ef migrations add <MigrationName> --project src/Infrastructure --startup-project src/API
-
-# Apply migrations
-dotnet ef database update --project src/Infrastructure --startup-project src/API
-
-# Revert last migration
-dotnet ef migrations remove --project src/Infrastructure --startup-project src/API
 ```
+Department (1)
+        │
+        ▼
+Doctor (*)
+```
+
+Upcoming:
+
+```
+Patient (1)
+        │
+        ▼
+Appointment
+        ▲
+        │
+Doctor (1)
+```
+
+---
+
+# Planned Tables
+
+| Table | Status |
+|--------|--------|
+| Patients | 🟡 Domain Entity Created |
+| Doctors | 🟡 Domain Entity Created |
+| Departments | 🟡 Domain Entity Created |
+| Appointments | ⏳ Planned |
+| Users | ⏳ Planned |
+
+---
+
+# Naming Conventions
+
+- Tables → PascalCase (Plural)
+- Columns → PascalCase
+- Primary Keys → `Id`
+- Foreign Keys → `<EntityName>Id`
+
+Examples:
+
+```
+DepartmentId
+DoctorId
+PatientId
+```
+
+---
+
+# Migration Status
+
+⏳ Entity Framework Core not configured yet.
+
+Migrations will be added after the Infrastructure and Persistence layers are completed.
+
+---
+
+# Next Step
+
+- Implement Appointment entity
+- Configure Entity Framework Core
+- Create DbContext
+- Generate first migration

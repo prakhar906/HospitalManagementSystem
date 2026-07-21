@@ -407,3 +407,55 @@ The following rules must never be violated:
 This architecture is designed to simulate a real-world enterprise backend application while keeping the project modular, maintainable, scalable, and easy to understand.
 
 Every new feature added to the project must follow the architecture described in this document.
+
+# Current Domain Model
+
+## BaseEntity
+
+All entities inherit from BaseEntity.
+
+Properties:
+
+- Id
+- CreatedOnUtc
+- ModifiedOnUtc
+
+---
+
+## Entities
+
+### Patient
+
+Represents a hospital patient.
+
+Properties:
+- FirstName
+- LastName
+- DateOfBirth
+
+---
+
+### Department
+
+Represents a hospital department.
+
+Properties:
+- Name
+- Description
+
+Relationships:
+- One Department has many Doctors.
+
+---
+
+### Doctor
+
+Represents a hospital doctor.
+
+Properties:
+- FirstName
+- LastName
+- Specialization
+
+Relationships:
+- Belongs to one Department.
